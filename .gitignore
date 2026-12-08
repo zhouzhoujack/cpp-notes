@@ -20,7 +20,9 @@ compile_commands.json
 *.out
 
 # Editor and OS files
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
 .idea/
 .DS_Store
 Thumbs.db
