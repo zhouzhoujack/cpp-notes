@@ -1,5 +1,3 @@
-// 程序入口：同时作为 GoogleTest 的测试入口。
-
 #include <gtest/gtest.h>
 
 #include <toolkit/lkGLog.h>
