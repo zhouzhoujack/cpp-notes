@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include <toolkit/tlGLog.h>
+#include <toolkit/lkGLog.h>
 
 namespace {
 
@@ -25,4 +25,5 @@ Tracker g_obj("static-obj");
 
 TEST(StaticDtor, ObserveDestructionOrder)
 {
+     LOGI << "StaticDtor TEST" ;
 }

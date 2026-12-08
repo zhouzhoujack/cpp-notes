@@ -2,7 +2,7 @@
 
 #include <gtest/gtest.h>
 
-#include <toolkit/tlGLog.h>
+#include <toolkit/lkGLog.h>
 
 int main(int argc, char** argv)
 {
