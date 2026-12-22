@@ -1,0 +1,30 @@
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+include("/home/hz/toolchain/cmake/toolchain.cmake")
+
+find_package(GTest CONFIG REQUIRED)
+find_package(toolkit REQUIRED COMPONENTS logkit)
+include(GoogleTest)
+
+add_executable(test_static_dtor
+    main.cpp
+    cpp_keyword/test_static_dtor.cpp)
+
+target_link_libraries(test_static_dtor PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_static_dtor)
+
+add_executable(test_singleton
+    main.cpp
+    design_pattern/eager_singleton.cpp
+    design_pattern/test_singleton.cpp)
+
+target_link_libraries(test_singleton PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_singleton)
