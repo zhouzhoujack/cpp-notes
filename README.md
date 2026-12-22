@@ -2,7 +2,11 @@
 
 ## 项目简介
 
-本项目用于整理和编写 C++ 学习笔记及示例程序。目前项目仅包含基础构建配置和空的程序入口，具体内容将在后续补充。
+本项目用于整理和编写 C++ 学习笔记及示例程序。
+
+设计模式示例和测试位于 `src/design_pattern`，单例示例包括懒汉式
+`LazySingleton` 和饿汉式 `EagerSingleton`。构建后可用
+`ctest --test-dir build --output-on-failure` 运行所有测试。
 
 
 
