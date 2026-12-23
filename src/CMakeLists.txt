@@ -28,3 +28,23 @@ target_link_libraries(test_singleton PRIVATE
     toolkit::logkit)
 
 gtest_discover_tests(test_singleton)
+
+add_executable(test_simple_factory
+    main.cpp
+    design_pattern/test_simple_factory.cpp)
+
+target_link_libraries(test_simple_factory PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_simple_factory)
+
+add_executable(test_abstract_factory
+    main.cpp
+    design_pattern/test_abstract_factory.cpp)
+
+target_link_libraries(test_abstract_factory PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_abstract_factory)
