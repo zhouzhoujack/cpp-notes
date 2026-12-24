@@ -8,15 +8,25 @@ find_package(GTest CONFIG REQUIRED)
 find_package(toolkit REQUIRED COMPONENTS logkit)
 include(GoogleTest)
 
-add_executable(test_static_dtor
+add_executable(test_static
     main.cpp
-    cpp_keyword/test_static_dtor.cpp)
+    cpp_basic/test_static.cpp)
 
-target_link_libraries(test_static_dtor PRIVATE
+target_link_libraries(test_static PRIVATE
     GTest::gtest
     toolkit::logkit)
 
-gtest_discover_tests(test_static_dtor)
+gtest_discover_tests(test_static)
+
+add_executable(test_raii
+    main.cpp
+    cpp_basic/test_raii.cpp)
+
+target_link_libraries(test_raii PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_raii)
 
 add_executable(test_singleton
     main.cpp
