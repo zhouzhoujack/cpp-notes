@@ -48,3 +48,23 @@ target_link_libraries(test_abstract_factory PRIVATE
     toolkit::logkit)
 
 gtest_discover_tests(test_abstract_factory)
+
+add_executable(test_observer
+    main.cpp
+    design_pattern/test_observer.cpp)
+
+target_link_libraries(test_observer PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_observer)
+
+add_executable(test_signal_slot
+    main.cpp
+    design_pattern/test_signal_slot.cpp)
+
+target_link_libraries(test_signal_slot PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_signal_slot)
