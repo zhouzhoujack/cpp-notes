@@ -28,6 +28,16 @@ target_link_libraries(test_raii PRIVATE
 
 gtest_discover_tests(test_raii)
 
+add_executable(test_map
+    main.cpp
+    cpp_basic/test_map.cpp)
+
+target_link_libraries(test_map PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_map)
+
 add_executable(test_singleton
     main.cpp
     design_pattern/eager_singleton.cpp
