@@ -88,3 +88,13 @@ target_link_libraries(test_signal_slot PRIVATE
     toolkit::logkit)
 
 gtest_discover_tests(test_signal_slot)
+
+add_executable(test_fork
+    main.cpp
+    server_programming/test_fork.cpp)
+
+target_link_libraries(test_fork PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_fork)
