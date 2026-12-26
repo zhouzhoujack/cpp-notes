@@ -3,8 +3,11 @@
 #include <map>
 #include <memory>
 
-namespace {
+// ------------------------------------------------------------------------
+// helper func implementation
 
+namespace {
+ 
 // 统计存活对象数量，用来观察 map::clear() 是否真的析构了指针所指的对象。
 struct Tracked {
     static int alive;
@@ -23,6 +26,11 @@ struct Tracked {
 int Tracked::alive = 0;
 
 } // namespace
+
+
+
+// ------------------------------------------------------------------------
+// ut implementation
 
 // 结论：map::clear() 只销毁「元素」本身。
 // 元素是裸指针时，指针的析构是平凡的（空操作），它不会 delete 指向的对象，
