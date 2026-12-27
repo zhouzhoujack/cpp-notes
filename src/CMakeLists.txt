@@ -110,3 +110,13 @@ target_link_libraries(test_thread PRIVATE
     Threads::Threads)
 
 gtest_discover_tests(test_thread)
+
+add_executable(test_execl
+    main.cpp
+    server_programming/test_execl.cpp)
+
+target_link_libraries(test_execl PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_execl)
