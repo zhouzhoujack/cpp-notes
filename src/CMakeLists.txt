@@ -6,6 +6,7 @@ include("/home/hz/toolchain/cmake/toolchain.cmake")
 
 find_package(GTest CONFIG REQUIRED)
 find_package(toolkit REQUIRED COMPONENTS logkit)
+find_package(Threads REQUIRED)
 include(GoogleTest)
 
 add_executable(test_static
@@ -98,3 +99,14 @@ target_link_libraries(test_fork PRIVATE
     toolkit::logkit)
 
 gtest_discover_tests(test_fork)
+
+add_executable(test_thread
+    main.cpp
+    server_programming/test_thread.cpp)
+
+target_link_libraries(test_thread PRIVATE
+    GTest::gtest
+    toolkit::logkit
+    Threads::Threads)
+
+gtest_discover_tests(test_thread)
