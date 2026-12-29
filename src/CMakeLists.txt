@@ -39,6 +39,16 @@ target_link_libraries(test_map PRIVATE
 
 gtest_discover_tests(test_map)
 
+add_executable(test_pimpl
+    main.cpp
+    cpp_basic/test_pimpl.cpp)
+
+target_link_libraries(test_pimpl PRIVATE
+    GTest::gtest
+    toolkit::logkit)
+
+gtest_discover_tests(test_pimpl)
+
 add_executable(test_singleton
     main.cpp
     design_pattern/eager_singleton.cpp
