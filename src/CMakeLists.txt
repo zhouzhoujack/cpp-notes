@@ -43,9 +43,11 @@ add_unit_test(singleton design_pattern
     SOURCES design_pattern/eager_singleton.cpp)
 
 # server_programming
-foreach(name IN ITEMS fork thread execl)
+foreach(name IN ITEMS fork thread atomic execl)
     add_unit_test(${name} server_programming)
 endforeach()
 
-# thread 需要链接线程库
-target_link_libraries(test_thread PRIVATE Threads::Threads)
+# 需要链接线程库的测试
+foreach(name IN ITEMS thread atomic)
+    target_link_libraries(test_${name} PRIVATE Threads::Threads)
+endforeach()
