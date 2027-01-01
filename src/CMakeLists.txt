@@ -29,7 +29,7 @@ function(add_unit_test name dir)
 endfunction()
 
 # cpp_basic
-foreach(name IN ITEMS static raii map pimpl)
+foreach(name IN ITEMS static raii map pimpl const)
     add_unit_test(${name} cpp_basic)
 endforeach()
 
