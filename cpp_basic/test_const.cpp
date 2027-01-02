@@ -124,6 +124,7 @@ TEST(Const, ConstMemberFunction)
     EXPECT_EQ(cref.tag(), "const");
 
     // mutable 计数被修改，说明 const 只约束"逻辑只读"。
+    EXPECT_EQ(cref.value(), 7);
     EXPECT_EQ(cref.readCount(), 2);
 }
 
